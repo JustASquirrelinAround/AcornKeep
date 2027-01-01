@@ -1,13 +1,65 @@
-# AcornKeep
+# <img src="site/acorn.svg" width="32" alt=""> AcornKeep
 
-Remember how you built it.
+**Remember how you built it.**
 
-AcornKeep is a self-hosted notebook for commands, scripts, scheduled tasks and configuration files. It keeps the steps for setting up, checking and undoing changes alongside the files.
+AcornKeep is a private, self-hosted notebook for commands, scripts, scheduled jobs and configuration files. Save what worked, why you needed it and how to set it up again.
 
-This repository hosts the [AcornKeep website](https://acornkeep.justasquirrelinaround.com/) and future releases. There are no published builds yet. Development takes place in [AcornKeep-Dev](https://github.com/JustASquirrelinAround/AcornKeep-Dev).
+> [!IMPORTANT]
+> **In development.** No public release yet. Use fictional data when testing. The current build has no automatic backups, restore or checks for passwords in saved text.
 
-## Website
+[Project website](https://acornkeep.justasquirrelinaround.com/) · [FAQ](https://acornkeep.justasquirrelinaround.com/#faq) · [Source and testing instructions](https://github.com/JustASquirrelinAround/AcornKeep-Dev#readme) · [Releases](https://github.com/JustASquirrelinAround/AcornKeep/releases)
 
-Cloudflare serves static assets from the repository root on the main branch. No build step is needed. Keep the release status, roadmap and FAQ in index.html in sync with published builds.
+## How it works
 
-For a local preview, run `python -m http.server 8031 --bind 127.0.0.1` here and visit http://127.0.0.1:8031/. With that server running, use `python tests/site.py` to check both themes, navigation, the sample entry and clipboard in Chromium. The test requires Python Playwright and Chromium.
+1. **Save what worked.** Start with a title and a command. Add files, original paths and steps to set up, check or undo the change whenever you need them.
+2. **Find it months later.** Search for a folder, part of a command or a line inside a file, even if you forgot the entry’s title.
+3. **Set it up again.** Download the original files, copy the commands and follow your notes on the new machine.
+
+### Nightly photo backup
+
+You’re replacing your home server. You remember the backup drive was mounted at `/mnt/backup`, but you’ve forgotten what started the nightly copy. Searching for that path brings up this entry.
+
+| Section | Saved notes |
+| --- | --- |
+| Purpose | Copy new photos at 2 am. Keep the backup even if I delete the original. |
+| Files | The schedule lives in `/etc/cron.d/photos`. |
+| Setup | Mount the backup drive and check that Alex can write to the photos folder. Put the schedule back in its original location. |
+| Check | After 2 am, compare the newest photo in `/mnt/backup/photos/` with the original. |
+| Undo | Add `#` at the start of the schedule line to stop future copies. Existing backups stay on the drive. |
+
+[Explore the example on the website](https://acornkeep.justasquirrelinaround.com/#entry)
+
+## Privacy and access
+
+Host the notebook on Linux and open it in a browser. You can document Windows, macOS and Linux setups in the same notebook. Your entries stay in a local database behind an owner login. AcornKeep needs no cloud account and sends no telemetry.
+
+AcornKeep treats saved commands and paths as text. It never runs your scripts, opens the paths you record or connects to the machines you describe.
+
+## Roadmap
+
+The development build supports creating, editing, searching and archiving entries. You can copy commands and download saved files. The following features are planned.
+
+- **Linux scan.** Run a read-only scan on the machine you want to document. Review related jobs, services and scripts together and choose what to import.
+- **Reinstall guides.** Export a ZIP with the original files, their locations and instructions you can follow to rebuild a setup.
+- **Notebook backups.** Schedule daily backups to a folder you choose and restore the whole notebook from a backup.
+
+[Read the full development plan](https://github.com/JustASquirrelinAround/AcornKeep-Dev/blob/main/docs/PLAN.md)
+
+## About this repository
+
+This repository hosts the public website and future releases. The application is developed in [AcornKeep-Dev](https://github.com/JustASquirrelinAround/AcornKeep-Dev).
+
+<details>
+<summary>Preview and test the website locally</summary>
+
+Cloudflare serves static files from the root of the `main` branch. No build step is needed. Keep the release status, roadmap and FAQ in [index.html](index.html) in sync with published builds.
+
+From the repository root, start a local server.
+
+```sh
+python -m http.server 8031 --bind 127.0.0.1
+```
+
+Open <http://127.0.0.1:8031/>. With the server running, run `python tests/site.py` in a second terminal to check both themes, navigation, the sample entry and clipboard. The tests require Python Playwright and Chromium.
+
+</details>
