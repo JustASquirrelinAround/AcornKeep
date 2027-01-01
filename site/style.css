@@ -51,7 +51,9 @@ h1 { font-size:clamp(2.6rem,4.65vw,4rem); line-height:1.04 }
 .button { padding:.8rem 1.25rem; font-size:1rem }
 .primary { background:var(--peach); color:#35190f; border-color:transparent }
 .primary:hover { color:#35190f; background:#ffc19e }
-small { display:block; margin-top:1rem; font-size:.95rem; color:#f4d6c7 }
+.status { display:flex; align-items:center; flex-wrap:wrap; gap:.25rem .65rem; margin-top:1.25rem; font-size:.95rem; color:#f4d6c7 }
+.status strong { display:flex; align-items:center; gap:.45rem; color:var(--peach); font-size:1.05rem; font-weight:850 }
+.status strong::before { content:""; width:.55rem; height:.55rem; border-radius:50%; background:currentColor }
 .example { min-width:0; padding:clamp(1.2rem,2.3vw,2rem); background:var(--paper); color:var(--text); border-radius:1rem; border:1px solid var(--border); box-shadow:0 16px 38px #1b090725; overflow-wrap:anywhere }
 .label { color:var(--accent); font-weight:780; font-size:.94rem }
 .example h2 { font-size:1.7rem; margin:.9rem 0 .55rem }
