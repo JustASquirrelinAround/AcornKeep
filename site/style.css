@@ -1,0 +1,101 @@
+@font-face {
+  font-family: 'Nunito Sans';
+  src: url('nunito-sans-latin.woff2') format('woff2');
+  font-weight: 200 1000;
+  font-display: swap;
+}
+:root {
+  --bg:#fffaf6; --paper:white; --text:#28211e; --muted:#695b55;
+  --border:#e6ddd7; --accent:#b43810; --tint:#ffe5d8;
+  --hero:#46251c; --peach:#ffa478;
+  color:var(--text); background:var(--bg);
+  font:450 100%/1.55 'Nunito Sans',system-ui,sans-serif;
+  scroll-padding-top:5rem;
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#1b1918; --paper:#282321; --text:#f5ede8; --muted:#c5b6ad;
+  --border:#554842; --accent:#ff9265; --tint:#49281c; --hero:#291913;
+}
+* { box-sizing:border-box }
+[hidden],.symbols { display:none!important }
+body,h1,h2,h3,p,dd { margin:0 }
+svg { width:1.3rem; height:1.3rem; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none }
+a { color:var(--accent); font-weight:700; text-underline-offset:.22em }
+button,summary { font:inherit; color:inherit; font-weight:700; cursor:pointer }
+button { background:none; border:0; padding:0; min-height:44px }
+:focus-visible { outline:3px solid currentColor; outline-offset:3px }
+.skip { position:absolute; top:-6rem; z-index:5; background:var(--bg); padding:1rem }
+.skip:focus { top:0 }
+.wrap { width:min(74rem,88%); margin:auto }
+header,.hero,footer { background:var(--hero); color:#fff8f3 }
+header { position:sticky; top:0; z-index:2; border-bottom:1px solid #ffffff26 }
+.bar,.bar a,.bar button,#navigation,.actions,.button,.label,.file,footer .wrap { display:flex; align-items:center; gap:.6rem }
+.bar { min-height:5rem; gap:1.5rem }
+.bar a,.button { text-decoration:none; color:inherit; min-height:44px }
+.brand { font-size:1.55rem; letter-spacing:-.04em; font-weight:850 }
+nav { margin-left:auto }
+#navigation { gap:1.6rem }
+.bar a:hover,footer a { color:var(--peach); text-decoration:underline }
+.github { border-left:1px solid #ffffff40; padding-left:1.5rem }
+.github svg:last-child,.menu svg { width:1rem }
+.menu svg { transform:rotate(90deg) }
+.bar button,.button { padding:0 .8rem; border:1px solid #ffffff55; border-radius:.5rem; font-size:.93rem }
+.bar button:hover,.button:hover,.theme[aria-pressed=true] { background:#ffffff18; color:var(--peach) }
+.hero { background-image:radial-gradient(#ffa47821 1px,transparent 1.4px); background-size:22px 22px; border-bottom:3px solid var(--peach) }
+.scene { display:grid; grid-template-columns: 45fr 55fr; align-items:center; gap:6%; padding-block:clamp(3rem,6vw,6rem) }
+h1,h2,h3 { line-height:1.12; letter-spacing:-.035em; text-wrap:balance; font-weight:800 }
+h1 { font-size:clamp(2.6rem,4.65vw,4rem); line-height:1.04 }
+.intro p { font-size:clamp(1rem,1.4vw,1.2rem); color:#f6e6de; margin:1.4rem 0 1.8rem }
+.actions { flex-wrap:wrap; gap:.85rem }
+.button { padding:.8rem 1.25rem; font-size:1rem }
+.primary { background:var(--peach); color:#35190f; border-color:transparent }
+.primary:hover { color:#35190f; background:#ffc19e }
+small { display:block; margin-top:1rem; font-size:.95rem; color:#f4d6c7 }
+.example { min-width:0; padding:clamp(1.2rem,2.3vw,2rem); background:var(--paper); color:var(--text); border-radius:1rem; border:1px solid var(--border); box-shadow:0 16px 38px #1b090725; overflow-wrap:anywhere }
+.label { color:var(--accent); font-weight:780; font-size:.94rem }
+.example h2 { font-size:1.7rem; margin:.9rem 0 .55rem }
+.example p,.block p,dd { color:var(--muted) }
+.choices { display:flex; gap:6%; border-bottom:1px solid var(--border); margin-top:1rem }
+.choices button { border-bottom:3px solid transparent; color:var(--muted) }
+.choices button:hover,.choices [aria-pressed=true] { color:var(--accent); border-color:currentColor }
+.example section { margin-top:1rem; min-height:10rem }
+.file { font-size:.95rem; font-weight:700 }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#261c19; color:#fff6ed; padding:1rem 1rem .5rem; border-radius:.55rem; margin:.7rem 0 0; font: .9rem/1.55 monospace }
+pre span { color:#ffc4a4 }
+pre button { display:block; margin-left:auto; color:var(--peach); font-family:'Nunito Sans',sans-serif }
+pre button:hover { text-decoration:underline }
+.block { padding-block:clamp(3rem,5vw,5rem); border-bottom:1px solid var(--border) }
+h2 { font-size:clamp(2rem,3vw,2.55rem); margin-bottom:2rem }
+.columns { display:grid; grid-template-columns:repeat(3,1fr); gap:4% }
+.columns svg { color:var(--accent); background:var(--tint); width:3rem; height:3rem; padding:.68rem; border-radius:.65rem; margin-bottom:.85rem }
+h3,dt,summary { font-size:1.22rem; font-weight:780 }
+h3 { margin-bottom:.65rem }
+dl { display:grid; grid-template-columns:1fr 2fr; gap:1.6rem; margin-bottom:2rem }
+summary { padding:1rem 0 }
+summary::marker,summary:hover { color:var(--accent) }
+details + details { border-top:1px solid var(--border) }
+details p { max-width:72ch; padding-bottom:1.4rem }
+footer .wrap { justify-content:space-between; padding-block:2rem; flex-wrap:wrap }
+@media(max-width:66rem) {
+  .bar { min-height:4rem; gap:.6rem; flex-wrap:wrap }
+  .theme span { display:none }
+  .menu:not([hidden])[aria-expanded=false] + #navigation { display:none }
+  #navigation { flex-wrap:wrap }
+  .menu:not([hidden]) + div { position:absolute; inset:100% 0 auto; padding:1rem 6%; background:var(--hero); display:block; max-height:75dvh; overflow:auto }
+  .github { padding:0; border:0 }
+  .scene,.columns,dl { grid-template-columns:100%; gap:2rem }
+  .scene { max-width:40rem }
+  dl { gap:.45rem }
+  dd { margin-bottom:1rem }
+}
+@media(max-width:30rem) {
+  .brand { font-size:1.2rem; gap:.25rem }
+  .brand img { width:24px }
+  .bar button { padding:0 .55rem }
+  .wrap { width:92% }
+  .example { padding:1rem }
+  .choices { gap:0; justify-content:space-between }
+  .button { padding:.7rem; font-size:.92rem }
+  .actions { gap:.5rem }
+}

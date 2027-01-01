@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AcornKeep | Self-hosted notebook for scripts and server setups</title>
+  <link rel="canonical" href="https://acornkeep.justasquirrelinaround.com/">
+  <meta property="og:url" content="https://acornkeep.justasquirrelinaround.com/">
+  <meta property="og:title" content="AcornKeep | Remember how you built it.">
+  <meta property="og:description" content="A private, self-hosted notebook for commands, scripts and configuration files.">
+  <meta name="description" content="Save commands, scripts and configuration files with the steps to set them up, check them and undo changes. Search your private notebook from a browser.">
+  <script src="site/theme.js"></script>
+  <link rel="icon" href="site/acorn.svg">
+  <link rel="preload" href="site/nunito-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site/style.css">
+  <script defer src="site/page.js"></script>
+</head>
+<body id="overview">
+  <svg class="symbols" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M6 3h14v18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3M3 18q0-3 3-3h14M8 3v12"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="github" viewBox="0 0 16 16"><path stroke="none" fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.69-1.08-2.69-1.08-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.65 7.65 0 0 1 8 3.72c.68 0 1.36.09 2 .28 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.88 3.75-3.66 3.95.29.25.54.73.54 1.48l-.01 2.33c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#overview"><img src="site/acorn.svg" alt="" width="32" height="36">AcornKeep</a>
+      <nav aria-label="Main">
+        <button class="menu" hidden aria-expanded="false" aria-controls="navigation">Menu <svg><use href="#arrow"/></svg></button>
+        <div id="navigation">
+          <a href="#overview">Overview</a>
+          <a href="#how">How it works</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#faq">FAQ</a>
+          <a class="github" href="https://github.com/JustASquirrelinAround/AcornKeep"><svg><use href="#github"/></svg>GitHub<svg><use href="#external"/></svg></a>
+        </div>
+      </nav>
+      <button class="theme" hidden aria-label="Dark theme" aria-pressed="false"><svg><use href="#moon"/></svg><span>Dark theme</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="hero">
+      <div class="wrap scene">
+        <div class="intro">
+          <h1>Remember how you built it.</h1>
+          <p>AcornKeep is a private, self-hosted notebook for your commands, scripts and configuration files. Keep the steps that worked alongside the files you’ll need next time.</p>
+          <div class="actions">
+            <a class="button primary" href="#how"><svg><use href="#book"/></svg>How it works</a>
+            <a class="button" href="#roadmap">View roadmap</a>
+          </div>
+          <small>In development. No public release yet.</small>
+        </div>
+        <article class="example" aria-labelledby="entry">
+          <div class="label"><svg><use href="#book"/></svg>Example entry</div>
+          <h2 id="entry">Nightly photo backup</h2>
+          <p>Copy new photos to the backup drive every night at 2 am. Keep the backup even if I delete the original.</p>
+          <div class="choices" role="group" aria-label="Entry sections"></div>
+          <section>
+            <h3>Files</h3>
+            <div class="file"><svg><use href="#document"/></svg>/etc/cron.d/photos</div>
+            <pre><code><span># Copy photos to the backup drive</span>
+0 2 * * * alex rsync -a /home/alex/Photos/ /mnt/backup/photos/
+</code></pre>
+          </section>
+          <section>
+            <h3>Setup</h3>
+            <p>Check that the backup drive is mounted and Alex can write to the photos folder. Save the schedule as /etc/cron.d/photos with a final newline.</p>
+          </section>
+          <section>
+            <h3>Check</h3>
+            <p>After 2 am, compare the newest backup with the original.</p>
+            <pre><code>ls -lt /mnt/backup/photos/
+</code></pre>
+          </section>
+          <section>
+            <h3>Undo</h3>
+            <p>Open /etc/cron.d/photos and put a # at the start of the schedule line. Save the file to stop future copies. The existing backups stay on the drive.</p>
+          </section>
+        </article>
+      </div>
+    </div>
+    <section class="wrap block" id="how">
+      <h2>How it works</h2>
+      <div class="columns">
+        <div><svg><use href="#terminal"/></svg><h3>Save what worked</h3><p>Give the command a title and paste it in. Add the script, its original path and a note about why you needed it.</p></div>
+        <div><svg><use href="#search"/></svg><h3>Find it months later</h3><p>Forgot the title? Search for a folder like <code>/mnt/backup</code> or a line from the script. AcornKeep searches inside files too.</p></div>
+        <div><svg><use href="#book"/></svg><h3>Set it up again</h3><p>Download the original files or copy a command. Follow your own steps to set things up, check the result or undo the change.</p></div>
+      </div>
+    </section>
+    <section class="wrap block" id="roadmap">
+      <h2>Roadmap</h2>
+      <dl>
+        <dt>In the development build</dt><dd>Save, edit, search and archive entries. Keep files and instructions together. Use fictional data for testing while backup and restore are still in development.</dd>
+        <dt>Planned Linux scan</dt><dd>Run a read-only scan on the machine you want to document. Review related jobs, services and scripts together and choose what to import. The scan will work offline.</dd>
+        <dt>Planned reinstall guides</dt><dd>Export a ZIP with your files, their original locations and a guide you can read while rebuilding a machine. You’ll run each step yourself.</dd>
+        <dt>Planned backups</dt><dd>Save a separate backup to restore your whole notebook. Schedule daily copies to a folder you choose.</dd>
+      </dl>
+      <a href="https://github.com/JustASquirrelinAround/AcornKeep-Dev/blob/main/docs/PLAN.md">Read the full development plan</a>
+    </section>
+    <section class="wrap block" id="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Can I download AcornKeep yet?</summary><p>There’s no published build yet. You can review the <a href="https://github.com/JustASquirrelinAround/AcornKeep-Dev">development source and testing instructions</a> or check <a href="https://github.com/JustASquirrelinAround/AcornKeep/releases">GitHub Releases</a> for future builds.</p></details>
+      <details><summary>Does AcornKeep run my scripts?</summary><p>No. It stores commands and paths as text. The web app never opens those paths, connects to the computers you describe or runs saved code.</p></details>
+      <details><summary>Can I keep Windows and macOS notes?</summary><p>Yes. You can record paths and commands from any system. The notebook is designed for a Linux host and opens in a browser. The planned scan is for Linux only.</p></details>
+      <details><summary>Where does my notebook live?</summary><p>On your own host, in a local database protected by an owner login. AcornKeep needs no cloud account and sends no telemetry. Keep passwords and private keys out of your entries.</p></details>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>AcornKeep by <a href="https://justasquirrelinaround.com/">JustASquirrelinAround</a></span><a href="#overview">Back to top ↑</a></div></footer>
+</body>
+</html>

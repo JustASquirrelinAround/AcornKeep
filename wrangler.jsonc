@@ -1,0 +1,9 @@
+{
+  // Cloudflare Workers serves the repository root as a static site.
+  "name": "acornkeep",
+  "compatibility_date": "2025-04-01",
+  "previews": {},
+  "assets": {
+    "directory": "./"
+  }
+}
