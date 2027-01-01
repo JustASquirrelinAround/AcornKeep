@@ -72,64 +72,132 @@ const command = demo.querySelector('#command')
 const title = demo.querySelector('#title')
 const check = demo.querySelector('#check')
 const saved = demo.querySelector('.saved')
-const actions = demo.querySelector('.demo-actions')
+const steps = [...demo.querySelectorAll('.flow li')]
+const go = demo.querySelector('.go')
 const advance = demo.querySelector('.advance')
-const back = demo.querySelector('.back')
 const save = demo.querySelector('.save')
+const details = demo.querySelector('.details')
 const edit = demo.querySelector('.edit')
-actions.hidden = edit.hidden = false
+const noteMode = demo.querySelector('.note-mode')
+const suggestion = demo.querySelector('.fields small')
+const copy = saved.querySelector('.copy')
+const end = saved.querySelector('.end')
+const archived = saved.querySelector('.archived')
+go.hidden = edit.hidden = noteMode.hidden = copy.hidden = end.hidden = false
 let named = false
+let customCheck = false
+let note = false
+let step = 0
 
 function suggestTitle() {
-  const text = purpose.value.trim()
+  const text = purpose.value.trim().replace(/\s+/g, ' ')
   if (!named) title.value = text.charAt(0).toUpperCase() + text.slice(1)
+  suggestion.hidden = named
 }
-function showName(active) {
-  demo.querySelector('.sentence').hidden = active
-  demo.querySelector('.naming').hidden = !active
-  advance.hidden = active
-  back.hidden = !active
-  save.classList.toggle('next-action', active)
-  if (active) {
-    suggestTitle()
-    title.select()
-  } else purpose.focus()
+function showStep(index, focus = true) {
+  step = index
+  steps.forEach((item, i) => {
+    if (i === index) item.setAttribute('aria-current', 'step')
+    else item.removeAttribute('aria-current')
+    item.querySelector('.summary').hidden = i === index
+    item.querySelector('.fields').hidden = i !== index
+  })
+  steps[0].querySelector('strong').textContent = purpose.value
+  steps[0].querySelector('code').textContent = command.value
+  steps[1].querySelector('.summary span').textContent = index === 2 ? title.value : 'Name it'
+  steps[1].querySelector('.change').hidden = index !== 2
+  steps[index].querySelector('.fields').append(go)
+  advance.hidden = index !== 0
+  save.classList.toggle('solid', index !== 0)
+  details.hidden = index !== 1
+  if (index === 1) suggestTitle()
+  if (focus) {
+    const field = [purpose, title, check][index]
+    field.focus()
+    if (index === 1) field.select()
+  }
 }
 function valid(field) {
   field.setCustomValidity(field.value.trim() ? '' : 'Enter a value to continue.')
   return field.reportValidity()
 }
-function renderSaved(name) {
-  saved.querySelector('h2').textContent = name
+function changeMode(isNote) {
+  note = isNote
+  purpose.previousElementSibling.textContent = note ? 'Topic' : 'To'
+  command.previousElementSibling.textContent = note ? 'Note' : 'run'
+  command.placeholder = note ? 'such as use port 8443' : 'such as df -h'
+  command.spellcheck = note
+  noteMode.textContent = note ? 'I have a command' : 'No command, just a note'
+}
+function renderSaved() {
+  saved.querySelector('h2').textContent = title.value.trim()
   const description = saved.querySelector('.purpose')
   description.textContent = purpose.value
-  description.hidden = name.toLowerCase() === purpose.value.trim().toLowerCase()
+  description.hidden = title.value.trim().toLowerCase() === purpose.value.trim().toLowerCase()
   saved.querySelector('code').textContent = command.value
+  saved.querySelector('.command').classList.toggle('note', note)
   saved.querySelector('.check').hidden = !check.value.trim()
   saved.querySelector('.check p').textContent = check.value
+  archived.hidden = true
+  end.hidden = false
 }
-title.oninput = () => { named = true }
-let customCheck = false
+title.oninput = () => { named = suggestion.hidden = true }
 check.oninput = () => { customCheck = true }
 command.oninput = () => {
-  if (!customCheck) check.value = command.value === command.defaultValue ? check.defaultValue : ''
+  if (!customCheck) check.value = command.value === command.defaultValue && !note ? check.defaultValue : ''
 }
 advance.onclick = () => {
-  if (valid(purpose) && valid(command)) showName(true)
+  if (valid(purpose) && valid(command)) showStep(1)
 }
-back.onclick = () => showName(false)
+details.onclick = () => { if (valid(title)) showStep(2) }
+steps[0].querySelector('.change').onclick = () => showStep(0)
+steps[1].querySelector('.change').onclick = () => showStep(1)
+let otherText = ''
+noteMode.onclick = () => {
+  const next = otherText
+  otherText = command.value
+  changeMode(!note)
+  command.value = next
+  command.oninput()
+  command.focus()
+}
 save.onclick = () => {
-  if (!back.hidden && !valid(title)) return
-  if (back.hidden && (!valid(purpose) || !valid(command))) return
+  if (step === 0 && (!valid(purpose) || !valid(command))) return
   suggestTitle()
-  if (!title.value.trim()) return showName(true)
-  renderSaved(title.value.trim())
+  if (!title.value.trim()) {
+    showStep(1)
+    valid(title)
+    return
+  }
+  renderSaved()
+  demo.querySelector(".editor h2").textContent = "New Entry"
+  showStep(0, false)
   selectEntry(1)
   saved.focus()
 }
-edit.onclick = () => {
+function editSaved(duplicate) {
+  changeMode(saved.querySelector('.command').classList.contains('note'))
+  purpose.value = saved.querySelector('.purpose').textContent
+  command.value = saved.querySelector('code').textContent
+  check.value = saved.querySelector('.check p').textContent
+  title.value = (duplicate ? 'Copy of ' : '') + saved.querySelector('h2').textContent
+  named = customCheck = true
+  otherText = ''
+  demo.querySelector('.editor h2').textContent = duplicate ? 'New Entry' : 'Edit entry'
   selectEntry(0)
-  showName(false)
+  showStep(duplicate ? 1 : 0)
+}
+edit.onclick = () => editSaved(false)
+demo.querySelector('.duplicate').onclick = () => editSaved(true)
+demo.querySelector('.archive').onclick = () => {
+  end.hidden = true
+  archived.hidden = false
+  archived.querySelector('button').focus()
+}
+demo.querySelector('.restore').onclick = () => {
+  archived.hidden = true
+  end.hidden = false
+  end.querySelector('button').focus()
 }
 demo.querySelector('.reset').onclick = () => {
   for (const field of [title, purpose, command, check]) {
@@ -137,9 +205,10 @@ demo.querySelector('.reset').onclick = () => {
     field.setCustomValidity('')
   }
   named = customCheck = false
-  suggestTitle()
-  renderSaved(title.value)
-  showName(false)
+  otherText = ''
+  changeMode(false)
+  demo.querySelector('.editor h2').textContent = 'New Entry'
+  showStep(0)
 }
 demo.addEventListener('keydown', event => {
   if (event.key !== 'Enter' || event.isComposing || event.shiftKey) return
@@ -210,21 +279,17 @@ document.querySelector('.status a').onclick = () => { document.querySelector('#t
 window.addEventListener('hashchange', revealTesting)
 revealTesting()
 
-for (const code of document.querySelectorAll('pre code')) {
-  const copy = document.createElement('button')
-  copy.textContent = 'Copy'
-  copy.setAttribute('aria-live', 'polite')
-  let reset
-  copy.onclick = async () => {
-    try {
-      await navigator.clipboard.writeText(code.textContent)
-      copy.textContent = 'Copied'
-    } catch {
-      window.getSelection().selectAllChildren(code)
-      copy.textContent = 'Use device copy'
-    }
-    clearTimeout(reset)
-    reset = setTimeout(() => copy.textContent = 'Copy', 3000)
+const copyLabel = copy.querySelector('span')
+let resetCopy
+copy.onclick = async () => {
+  const code = saved.querySelector('code')
+  try {
+    await navigator.clipboard.writeText(code.textContent)
+    copyLabel.textContent = 'Copied'
+  } catch {
+    window.getSelection().selectAllChildren(code)
+    copyLabel.textContent = 'Use device copy'
   }
-  code.parentNode.append(copy)
+  clearTimeout(resetCopy)
+  resetCopy = setTimeout(() => copyLabel.textContent = 'Copy', 3000)
 }

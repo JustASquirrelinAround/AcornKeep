@@ -38,16 +38,23 @@ with sync_playwright() as playwright:
             assert page.locator("#title").input_value() == "Check disk space"
             assert page.locator("#check").input_value() == ""
             page.locator("#title").fill("Storage")
+            page.click(".details")
             page.locator("#check").fill("Look for <free> space.")
             page.click(".save")
             assert page.locator(".saved h2").inner_text() == "Storage"
             assert page.locator(".saved .check p").inner_text() == "Look for <free> space."
             assert page.locator(".saved code").text_content() == "df -h"
-            page.click("pre button:visible")
-            page.wait_for_selector("button:text-is('Copied')")
+            page.click(".copy")
+            page.wait_for_selector(".copy span:text-is('Copied')")
             assert page.evaluate("navigator.clipboard.readText()") == page.locator("pre code").first.text_content()
+            page.click(".archive")
+            page.click(".restore")
+            page.click(".duplicate")
+            assert page.locator("#title").input_value() == "Copy of Storage"
+            page.click(".choices button:last-child")
             page.click(".edit")
             page.click(".reset")
+            page.click(".advance")
             page.click(".save")
             assert page.locator(".saved h2").inner_text() == "Back up my photos"
             assert page.locator(".saved code").text_content().startswith("rsync -a")

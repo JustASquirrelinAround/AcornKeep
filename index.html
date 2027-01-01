@@ -95,28 +95,53 @@
         <article class="example" id="entry" aria-label="Interactive entry example">
           <div class="choices" role="group" aria-label="Example views"></div>
           <div class="panels">
-            <section>
+            <section class="editor">
               <h3>New entry</h3>
-              <div class="sentence">
-                <h2>Finish the sentence</h2>
-                <label for="purpose">To</label>
-                <input id="purpose" value="back up my photos" maxlength="80" autocomplete="off" required>
-                <label for="command">run</label>
-                <textarea id="command" rows="2" maxlength="320" spellcheck="false" autocapitalize="off" autocomplete="off" translate="no" required>rsync -a /home/alex/Photos/ /mnt/backup/photos/</textarea>
-              </div>
-              <div class="naming" hidden>
-                <h2>Name it</h2>
-                <label for="title">Entry name</label>
-                <input id="title" maxlength="80" autocomplete="off" required>
-                <label for="check">Check it works <span>(optional)</span></label>
-                <input id="check" value="Compare both folders." maxlength="160" autocomplete="off">
-              </div>
-              <div class="demo-actions" hidden>
-                <button class="advance">Next <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-                <button class="save">Save example</button>
-                <button class="back" hidden>Back</button>
-                <button class="reset">Reset</button>
-              </div>
+              <h2>New Entry</h2>
+              <ol class="flow">
+                <li aria-current="step">
+                  <span class="number" aria-hidden="true">1</span>
+                  <div>
+                    <div class="summary" hidden>
+                      <div><strong></strong><br><code translate="no"></code></div>
+                      <button class="link change" aria-label="Change sentence">Change</button>
+                    </div>
+                    <div class="fields">
+                      <div class="sentence">
+                        <label><span>To</span><textarea id="purpose" rows="1" maxlength="80" autocomplete="off" placeholder="such as check disk space" required>back up my photos</textarea></label>
+                        <label><span>run</span><textarea id="command" rows="1" maxlength="320" spellcheck="false" autocapitalize="off" autocomplete="off" translate="no" placeholder="such as df -h" required>rsync -a /home/alex/Photos/ /mnt/backup/photos/</textarea></label>
+                      </div>
+                      <button class="link note-mode" hidden>No command, just a note</button>
+                      <div class="go" hidden>
+                        <button class="advance solid">Next</button>
+                        <button class="save">Save</button>
+                        <button class="details" hidden>Add details</button>
+                        <button class="link reset">Cancel</button>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <span class="number" aria-hidden="true">2</span>
+                  <div>
+                    <div class="summary"><span>Name it</span><button class="link change" aria-label="Change name" hidden>Change</button></div>
+                    <div class="fields" hidden>
+                      <label>What should it be called?<input id="title" maxlength="80" autocomplete="off" required></label>
+                      <small>Suggested from the purpose. Change it if you like.</small>
+                    </div>
+                  </div>
+                </li>
+                <li>
+                  <span class="number" aria-hidden="true">3</span>
+                  <div>
+                    <div class="summary"><span>Add details (optional)</span></div>
+                    <div class="fields" hidden>
+                      <h4>Anything else?</h4>
+                      <label>How to check it works<textarea id="check" rows="2" maxlength="160" autocomplete="off">Compare both folders.</textarea></label>
+                    </div>
+                  </div>
+                </li>
+              </ol>
             </section>
             <section class="saved">
               <h3>Saved entry</h3>
@@ -124,12 +149,17 @@
                 <h2>Back up my photos</h2>
                 <button class="edit" hidden>Edit</button>
               </div>
-              <p class="purpose" hidden></p>
-              <pre translate="no"><code>rsync -a /home/alex/Photos/ /mnt/backup/photos/</code></pre>
+              <p class="purpose" hidden>back up my photos</p>
+              <div class="command">
+                <pre translate="no"><code>rsync -a /home/alex/Photos/ /mnt/backup/photos/</code></pre>
+                <button class="copy" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+              </div>
               <div class="check">
                 <h4>Check it works</h4>
                 <p>Compare both folders.</p>
               </div>
+              <div class="end" hidden><button class="duplicate">Duplicate</button><button class="archive">Archive</button></div>
+              <div class="archived" hidden>Entry archived. <button class="restore">Restore</button></div>
             </section>
           </div>
           <p class="demo-note">Demo only. Commands never run or leave this page.</p>
