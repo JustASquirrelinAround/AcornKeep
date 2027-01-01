@@ -62,27 +62,29 @@
           <h2 id="entry">Nightly photo backup</h2>
           <p>Copy new photos to the backup drive every night at 2 am. Keep the backup even if I delete the original.</p>
           <div class="choices" role="group" aria-label="Entry sections"></div>
-          <section>
-            <h3>Files</h3>
-            <div class="file"><svg><use href="#document"/></svg>/etc/cron.d/photos</div>
-            <pre><code><span># Copy photos to the backup drive</span>
+          <div class="panels">
+            <section>
+              <h3>Files</h3>
+              <div class="file"><svg><use href="#document"/></svg>/etc/cron.d/photos</div>
+              <pre><code><span># Copy photos to the backup drive</span>
 0 2 * * * alex rsync -a /home/alex/Photos/ /mnt/backup/photos/
 </code></pre>
-          </section>
-          <section>
-            <h3>Setup</h3>
-            <p>Check that the backup drive is mounted and Alex can write to the photos folder. Save the schedule as /etc/cron.d/photos with a final newline.</p>
-          </section>
-          <section>
-            <h3>Check</h3>
-            <p>After 2 am, compare the newest backup with the original.</p>
-            <pre><code>ls -lt /mnt/backup/photos/
+            </section>
+            <section>
+              <h3>Setup</h3>
+              <p>Check that the backup drive is mounted and Alex can write to the photos folder. Save the schedule as /etc/cron.d/photos with a final newline.</p>
+            </section>
+            <section>
+              <h3>Check</h3>
+              <p>After 2 am, compare the newest backup with the original.</p>
+              <pre><code>ls -lt /mnt/backup/photos/
 </code></pre>
-          </section>
-          <section>
-            <h3>Undo</h3>
-            <p>Open /etc/cron.d/photos and put a # at the start of the schedule line. Save the file to stop future copies. The existing backups stay on the drive.</p>
-          </section>
+            </section>
+            <section>
+              <h3>Undo</h3>
+              <p>Open /etc/cron.d/photos and put a # at the start of the schedule line. Save the file to stop future copies. The existing backups stay on the drive.</p>
+            </section>
+          </div>
         </article>
       </div>
     </div>

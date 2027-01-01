@@ -16,9 +16,12 @@ with sync_playwright() as playwright:
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
             if width in (390, 1440):
                 page.screenshot(path=f"/tmp/acorn-{width}-{theme}.png", full_page=True)
+            height = page.locator(".example").bounding_box()["height"]
             for index, button in enumerate(page.locator(".choices button").all()):
                 button.click()
                 assert page.locator(".example section").nth(index).is_visible()
+                assert page.locator(".example section:visible").count() == 1
+                assert page.locator(".example").bounding_box()["height"] == height
             assert index == 3
             page.context.grant_permissions(["clipboard-read", "clipboard-write"])
             page.click(".choices button:first-child")
@@ -31,8 +34,9 @@ with sync_playwright() as playwright:
                 assert not page.locator("#navigation").is_visible()
                 page.click(".menu")
             page.click('nav a[href="#faq"]')
-            page.locator("summary").first.click()
-            assert page.locator("details p").first.is_visible()
+            for faq in page.locator("#faq details").all():
+                faq.locator("summary").click()
+                assert faq.locator("p").bounding_box()["width"] == faq.bounding_box()["width"]
             page.click(".theme")
             page.reload()
             assert page.locator("html").get_attribute("data-theme") != theme
