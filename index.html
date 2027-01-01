@@ -84,49 +84,62 @@
       <div class="wrap scene">
         <div class="intro">
           <h1>Remember how you built it.</h1>
-          <p>Six months ago, you got that backup script working. Now you’re rebuilding the server. Where did you put it?</p>
-          <p>AcornKeep is a private, self-hosted notebook for your commands, scripts and configuration files. Keep the steps that worked right beside them.</p>
+          <p>What was that command you used six months ago?</p>
+          <p>AcornKeep is a private, self-hosted notebook for commands, scripts and configuration files. Save what worked and why.</p>
           <div class="actions">
             <a class="button primary" href="#how"><svg aria-hidden="true"><use href="#book"/></svg>How it works</a>
             <a class="button" href="#screenshots"><svg aria-hidden="true"><use href="#system"/></svg>Screenshots</a>
           </div>
           <small class="status"><strong>In development</strong> <a href="#testing">Linux test builds available</a></small>
         </div>
-        <article class="example" aria-labelledby="entry">
-          <div class="label"><svg aria-hidden="true"><use href="#book"/></svg>Example entry</div>
-          <h2 id="entry">Nightly photo backup</h2>
-          <p>Copy new photos to the backup drive every night at 2 am. Keep the backup even if I delete the original.</p>
-          <div class="choices" role="group" aria-label="Entry sections"></div>
+        <article class="example" id="entry" aria-label="Interactive entry example">
+          <div class="choices" role="group" aria-label="Example views"></div>
           <div class="panels">
             <section>
-              <h3>Files</h3>
-              <div class="file" translate="no"><svg aria-hidden="true"><use href="#document"/></svg>/etc/cron.d/photos</div>
-              <pre translate="no"><code><span># Copy photos to the backup drive</span>
-<span class="schedule">0 2 * * * alex rsync -a /home/alex/Photos/ /mnt/backup/photos/</span>
-</code></pre>
+              <h3>New entry</h3>
+              <div class="sentence">
+                <h2>Finish the sentence</h2>
+                <label for="purpose">To</label>
+                <input id="purpose" value="back up my photos" maxlength="80" autocomplete="off" required>
+                <label for="command">run</label>
+                <textarea id="command" rows="2" maxlength="320" spellcheck="false" autocapitalize="off" autocomplete="off" translate="no" required>rsync -a /home/alex/Photos/ /mnt/backup/photos/</textarea>
+              </div>
+              <div class="naming" hidden>
+                <h2>Name it</h2>
+                <label for="title">Entry name</label>
+                <input id="title" maxlength="80" autocomplete="off" required>
+                <label for="check">Check it works <span>(optional)</span></label>
+                <input id="check" value="Compare both folders." maxlength="160" autocomplete="off">
+              </div>
+              <div class="demo-actions" hidden>
+                <button class="advance">Next <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+                <button class="save">Save example</button>
+                <button class="back" hidden>Back</button>
+                <button class="reset">Reset</button>
+              </div>
             </section>
-            <section>
-              <h3>Setup</h3>
-              <p>Check that the backup drive is mounted and Alex can write to the photos folder. Save the schedule as /etc/cron.d/photos with a final newline.</p>
-            </section>
-            <section>
-              <h3>Check</h3>
-              <p>After 2 am, compare the newest backup with the original.</p>
-              <pre translate="no"><code>ls -lt /mnt/backup/photos/
-</code></pre>
-            </section>
-            <section>
-              <h3>Undo</h3>
-              <p>Open /etc/cron.d/photos and put a # at the start of the schedule line. Save the file to stop future copies. The existing backups stay on the drive.</p>
+            <section class="saved">
+              <h3>Saved entry</h3>
+              <div class="entry-heading">
+                <h2>Back up my photos</h2>
+                <button class="edit" hidden>Edit</button>
+              </div>
+              <p class="purpose" hidden></p>
+              <pre translate="no"><code>rsync -a /home/alex/Photos/ /mnt/backup/photos/</code></pre>
+              <div class="check">
+                <h4>Check it works</h4>
+                <p>Compare both folders.</p>
+              </div>
             </section>
           </div>
+          <p class="demo-note">Demo only. Commands never run or leave this page.</p>
         </article>
       </div>
     </div>
     <section class="wrap block" id="how">
       <h2>How it works</h2>
       <div class="columns">
-        <div><svg aria-hidden="true"><use href="#terminal"/></svg><h3>Save what worked</h3><p>Your photos finally copy to the backup drive every night. Save the schedule, its location and how you checked the first copy.</p></div>
+        <div><svg aria-hidden="true"><use href="#terminal"/></svg><h3>Save what worked</h3><p>Finish the sentence with what you want to do and the command that works. Add the backup schedule and its file path when you’re ready.</p></div>
         <div><svg aria-hidden="true"><use href="#search"/></svg><h3>Find it months later</h3><p>All you remember is the drive’s path. Search for <code translate="no">/mnt/backup</code> to find the entry, even if the path only appears inside a file.</p></div>
         <div><svg aria-hidden="true"><use href="#book"/></svg><h3>Set it up again</h3><p>On the new server, download the saved schedule and put it back where it belongs. Follow your notes to check the next backup.</p></div>
       </div>

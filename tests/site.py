@@ -25,15 +25,33 @@ with sync_playwright() as playwright:
                 assert page.locator(".example section").nth(index).is_visible()
                 assert page.locator(".example section:visible").count() == 1
                 assert page.locator(".example").bounding_box()["height"] == height
-            assert index == 3
+            assert index == 1
             page.keyboard.press("ArrowRight")
-            assert page.locator('.choices [aria-selected=true]').inner_text() == "Files"
+            assert page.locator('.choices [aria-selected=true]').inner_text() == "New entry"
             assert page.locator('.choices button:first-child').evaluate("b=>b===document.activeElement")
             page.context.grant_permissions(["clipboard-read", "clipboard-write"])
-            page.click(".choices button:first-child")
+            page.locator("#purpose").fill("check disk space")
+            page.keyboard.press("Enter")
+            assert page.locator("#command").evaluate("field=>field===document.activeElement")
+            page.locator("#command").fill("df -h")
+            page.keyboard.press("Enter")
+            assert page.locator("#title").input_value() == "Check disk space"
+            assert page.locator("#check").input_value() == ""
+            page.locator("#title").fill("Storage")
+            page.locator("#check").fill("Look for <free> space.")
+            page.click(".save")
+            assert page.locator(".saved h2").inner_text() == "Storage"
+            assert page.locator(".saved .check p").inner_text() == "Look for <free> space."
+            assert page.locator(".saved code").text_content() == "df -h"
             page.click("pre button:visible")
             page.wait_for_selector("button:text-is('Copied')")
             assert page.evaluate("navigator.clipboard.readText()") == page.locator("pre code").first.text_content()
+            page.click(".edit")
+            page.click(".reset")
+            page.click(".save")
+            assert page.locator(".saved h2").inner_text() == "Back up my photos"
+            assert page.locator(".saved code").text_content().startswith("rsync -a")
+            assert page.locator(".example").bounding_box()["height"] == height
             page.click(".status a")
             assert page.locator("#testing").evaluate("details=>details.open")
             page.locator("#testing summary").click()

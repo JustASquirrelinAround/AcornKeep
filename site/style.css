@@ -30,7 +30,7 @@ button { background:none; border:0; padding:0; min-height:44px }
 .wrap { width:min(74rem,88%); margin:auto }
 header,.hero,footer { background:var(--hero); color:#fff8f3 }
 header { position:sticky; top:0; z-index:2; border-bottom:1px solid #ffffff26 }
-.bar,.bar a,.bar button,#navigation,.actions,.button,.label,.file,footer .wrap { display:flex; align-items:center; gap:.6rem }
+.bar,.bar a,.bar button,#navigation,.actions,.button,footer .wrap { display:flex; align-items:center; gap:.6rem }
 .bar { min-height:5rem; gap:1.5rem }
 .bar a,.button { text-decoration:none; color:inherit; min-height:44px }
 .brand { font-size:1.55rem; letter-spacing:-.04em; font-weight:850 }
@@ -55,19 +55,16 @@ h1 { font-size:clamp(2.6rem,4.65vw,4rem); line-height:1.04 }
 .status strong { display:flex; align-items:center; gap:.45rem; color:var(--peach); font-size:1.05rem; font-weight:850 }
 .status strong::before { content:""; width:.55rem; height:.55rem; border-radius:50%; background:currentColor }
 .example { min-width:0; padding:clamp(1.2rem,2.3vw,2rem); background:var(--paper); color:var(--text); border-radius:1rem; border:1px solid var(--border); box-shadow:0 16px 38px #1b090725; overflow-wrap:anywhere }
-.label { color:var(--accent); font-weight:780; font-size:.94rem }
 .example h2 { font-size:1.7rem; margin:.9rem 0 .55rem }
 .example p,.block p,dd { color:var(--muted) }
-.choices { display:flex; gap:6%; border-bottom:1px solid var(--border); margin-top:1rem }
+.choices { display:flex; gap:6%; border-bottom:1px solid var(--border) }
 .choices button { min-width:44px; border-bottom:3px solid transparent; color:var(--muted) }
 .choices button:hover,.choices [aria-selected=true] { color:var(--accent); border-color:currentColor }
 /* Stack the panels only once the controls exist. The tallest sets the row height. */
 .choices:not(:empty) + .panels { display:grid; grid-template-columns:minmax(0,1fr) }
 .panels section { grid-area:1 / 1; margin-top:1rem }
-.panels section[hidden] { display:block!important; visibility:hidden }
-.file { font-size:.95rem; font-weight:700 }
+.panels section[hidden] { visibility:hidden }
 pre { white-space:pre-wrap; overflow-wrap:anywhere; background:#261c19; color:#fff6ed; padding:1rem 1rem .5rem; border-radius:.55rem; margin:.7rem 0 0; font: .9rem/1.55 monospace }
-pre span { color:#ffc4a4 }
 pre button { display:block; margin-left:auto; color:var(--peach); font-family:'Nunito Sans',sans-serif }
 pre button:hover { text-decoration:underline }
 .block { padding-block:clamp(3rem,5vw,5rem); border-bottom:1px solid var(--border) }
@@ -100,7 +97,7 @@ footer .wrap { justify-content:space-between; padding-block:2rem; flex-wrap:wrap
   .bar button { padding:0 .55rem }
   .wrap { width:92% }
   .example { padding:1rem }
-  .choices { gap:0; justify-content:space-between }
+  .choices { gap:1.4rem }
   .button { padding:.7rem; font-size:.92rem }
   .actions { gap:.5rem }
 }
@@ -119,7 +116,6 @@ footer .wrap { justify-content:space-between; padding-block:2rem; flex-wrap:wrap
 .status a:hover { color:var(--peach) }
 .panels section:focus-visible { outline-color:var(--accent) }
 pre code { font:inherit }
-pre .schedule { display:inline-block; padding-left:1.25em; text-indent:-1.25em; color:inherit; max-width:100% }
 pre button { min-width:44px }
 details p { overflow-wrap:anywhere }
 .block p a:hover,.block > a:hover { text-decoration-thickness:2px }
@@ -204,4 +200,41 @@ dialog::backdrop { background:#150c09de }
 @media(max-width:42rem) {
   .canvas:not(.zoomed):not(:has(img[width="390"])) { height:auto }
   .canvas:not(.zoomed) img:not([width="390"]) { height:auto }
+}
+
+/* The example uses the notebook's sentence and suggested title. */
+.example { font-size:1rem }
+.example .panels section { min-height:18.5rem; display:flex; flex-direction:column; gap:.8rem; margin-top:1.3rem; min-width:0 }
+.example .panels section[hidden] { display:flex!important }
+.saved .check { margin-top:auto }
+.example h2,.example pre { margin:0 }
+.example h2 { font-size:clamp(1.35rem,2vw,1.7rem) }
+.sentence { display:grid; align-items:baseline; grid-template-columns:auto minmax(0,1fr); gap:1rem .85rem }
+.sentence h2 { grid-column:1/-1; margin-bottom:.45rem }
+.example label,.check h4 { font-weight:800; font-size:1.12rem; margin:0 }
+.example input,.example textarea { font:inherit; width:100%; color:var(--text); background:var(--bg); border:1px solid var(--muted); border-radius:.5rem; padding:.65rem .8rem }
+.example textarea { font:1rem/1.55 ui-monospace,monospace; resize:none; overflow-wrap:anywhere; height:5.5rem }
+.example :is(input,textarea,.advance,.next-action):focus-visible { outline-color:var(--accent) }
+.naming { display:flex; flex-direction:column; align-items:stretch; gap:.35rem }
+.naming label { margin-top:.5rem; font-size:1rem }
+.naming span { color:var(--muted); font-weight:500 }
+.demo-actions,.entry-heading { display:flex; align-items:center; gap:1rem; flex-wrap:wrap }
+.demo-actions { margin-top:auto; padding-top:.55rem }
+.demo-actions button,.edit { color:var(--accent); min-width:44px }
+.demo-actions button:hover,.edit:hover { text-decoration:underline }
+.demo-actions .advance,.demo-actions .next-action { display:flex; align-items:center; justify-content:center; gap:.5rem; padding:0 1.2rem; border-radius:.5rem; background:var(--accent); color:var(--paper) }
+.advance svg { width:1rem }
+.demo-actions .reset { margin-left:auto; color:var(--muted) }
+.entry-heading { flex-wrap:nowrap; justify-content:space-between }
+.edit { flex-shrink:0 }
+.check h4 { margin-bottom:.2rem }
+.example .demo-note { margin-top:1.15rem; padding-top:.9rem; border-top:1px solid var(--border); font-size:.9rem }
+@media(max-width:34rem) {
+  .sentence { gap:.75rem .55rem }
+  .example input,.example textarea { padding:.55rem }
+  .example textarea { height:6rem }
+  .demo-actions { gap:.7rem }
+  .demo-actions .advance,.demo-actions .next-action { padding-inline:.75rem }
+  .demo-actions .reset { margin-left:auto }
+  .example .demo-note { font-size:.85rem }
 }

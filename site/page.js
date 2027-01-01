@@ -59,10 +59,95 @@ function tabs(list, panels, label) {
   return select
 }
 
-tabs(document.querySelector('.choices'), [...document.querySelectorAll('.example section')], panel => {
+const selectEntry = tabs(document.querySelector('.choices'), [...document.querySelectorAll('.example section')], panel => {
   const heading = panel.querySelector('h3')
   heading.hidden = true
   return heading.textContent
+})
+
+// A disposable demo. Keep the last saved example separate from the draft.
+const demo = document.querySelector('.example')
+const purpose = demo.querySelector('#purpose')
+const command = demo.querySelector('#command')
+const title = demo.querySelector('#title')
+const check = demo.querySelector('#check')
+const saved = demo.querySelector('.saved')
+const actions = demo.querySelector('.demo-actions')
+const advance = demo.querySelector('.advance')
+const back = demo.querySelector('.back')
+const save = demo.querySelector('.save')
+const edit = demo.querySelector('.edit')
+actions.hidden = edit.hidden = false
+let named = false
+
+function suggestTitle() {
+  const text = purpose.value.trim()
+  if (!named) title.value = text.charAt(0).toUpperCase() + text.slice(1)
+}
+function showName(active) {
+  demo.querySelector('.sentence').hidden = active
+  demo.querySelector('.naming').hidden = !active
+  advance.hidden = active
+  back.hidden = !active
+  save.classList.toggle('next-action', active)
+  if (active) {
+    suggestTitle()
+    title.select()
+  } else purpose.focus()
+}
+function valid(field) {
+  field.setCustomValidity(field.value.trim() ? '' : 'Enter a value to continue.')
+  return field.reportValidity()
+}
+function renderSaved(name) {
+  saved.querySelector('h2').textContent = name
+  const description = saved.querySelector('.purpose')
+  description.textContent = purpose.value
+  description.hidden = name.toLowerCase() === purpose.value.trim().toLowerCase()
+  saved.querySelector('code').textContent = command.value
+  saved.querySelector('.check').hidden = !check.value.trim()
+  saved.querySelector('.check p').textContent = check.value
+}
+title.oninput = () => { named = true }
+let customCheck = false
+check.oninput = () => { customCheck = true }
+command.oninput = () => {
+  if (!customCheck) check.value = command.value === command.defaultValue ? check.defaultValue : ''
+}
+advance.onclick = () => {
+  if (valid(purpose) && valid(command)) showName(true)
+}
+back.onclick = () => showName(false)
+save.onclick = () => {
+  if (!back.hidden && !valid(title)) return
+  if (back.hidden && (!valid(purpose) || !valid(command))) return
+  suggestTitle()
+  if (!title.value.trim()) return showName(true)
+  renderSaved(title.value.trim())
+  selectEntry(1)
+  saved.focus()
+}
+edit.onclick = () => {
+  selectEntry(0)
+  showName(false)
+}
+demo.querySelector('.reset').onclick = () => {
+  for (const field of [title, purpose, command, check]) {
+    field.value = field.defaultValue
+    field.setCustomValidity('')
+  }
+  named = customCheck = false
+  suggestTitle()
+  renderSaved(title.value)
+  showName(false)
+}
+demo.addEventListener('keydown', event => {
+  if (event.key !== 'Enter' || event.isComposing || event.shiftKey) return
+  if (![purpose, command, title, check].includes(event.target)) return
+  event.preventDefault()
+  if (event.target === purpose) command.focus()
+  else if (event.target === command) advance.click()
+  else save.click()
 })
 
 const views = document.querySelector('.view-list')
