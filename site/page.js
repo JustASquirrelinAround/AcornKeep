@@ -21,22 +21,109 @@ document.addEventListener('keydown', event => {
   }
 })
 
-const choices = document.querySelector('.choices')
-const sections = document.querySelectorAll('.example section')
-sections.forEach((section, index) => {
-  const button = document.createElement('button')
-  const heading = section.querySelector('h3')
-  button.textContent = heading.textContent
-  heading.hidden = true
-  button.onclick = () => {
-    sections.forEach((item, i) => {
-      item.hidden = i !== index
-      choices.children[i].setAttribute('aria-pressed', i === index)
+// Keep the content readable as ordinary sections when scripting is unavailable.
+function tabs(list, panels, label) {
+  list.setAttribute('role', 'tablist')
+  const buttons = panels.map((panel, index) => {
+    const button = document.createElement('button')
+    button.textContent = label(panel)
+    button.id = list.className + '-' + index
+    panel.id = button.id + '-panel'
+    button.setAttribute('role', 'tab')
+    button.setAttribute('aria-controls', panel.id)
+    panel.setAttribute('role', 'tabpanel')
+    panel.setAttribute('aria-labelledby', button.id)
+    panel.tabIndex = 0
+    button.onclick = () => select(index)
+    button.onkeydown = event => {
+      const vertical = list.getAttribute('aria-orientation') === 'vertical'
+      const keys = {Home: 0, End: panels.length - 1, ArrowRight: index + 1, ArrowLeft: index - 1}
+      if (vertical) Object.assign(keys, {ArrowDown: index + 1, ArrowUp: index - 1})
+      if (!Object.hasOwn(keys, event.key)) return
+      event.preventDefault()
+      const next = (keys[event.key] + panels.length) % panels.length
+      select(next)
+      buttons[next].focus()
+    }
+    list.append(button)
+    return button
+  })
+  function select(index) {
+    panels.forEach((panel, i) => {
+      panel.hidden = index !== i
+      buttons[i].tabIndex = index === i ? 0 : -1
+      buttons[i].setAttribute('aria-selected', index === i)
     })
   }
-  choices.append(button)
+  select(0)
+  return select
+}
+
+tabs(document.querySelector('.choices'), [...document.querySelectorAll('.example section')], panel => {
+  const heading = panel.querySelector('h3')
+  heading.hidden = true
+  return heading.textContent
 })
-choices.firstElementChild.click()
+
+const views = document.querySelector('.view-list')
+const figures = [...document.querySelectorAll('.shots figure')]
+const selectShot = tabs(views, figures, figure => figure.querySelector('strong').textContent)
+function orientViews() {
+  views.setAttribute('aria-orientation', narrow.matches ? 'horizontal' : 'vertical')
+}
+orientViews()
+narrow.addEventListener('change', orientViews)
+
+const viewer = document.querySelector('dialog')
+const canvas = viewer.querySelector('.canvas')
+const zoom = viewer.querySelector('.zoom')
+let current = 0
+function showImage(index) {
+  current = (index + figures.length) % figures.length
+  const figure = figures[current]
+  const image = figure.querySelector('img').cloneNode()
+  image.loading = 'eager'
+  viewer.querySelector('strong').textContent = figure.querySelector('strong').textContent
+  canvas.replaceChildren(image)
+  canvas.scrollTo(0, 0)
+  canvas.classList.remove('zoomed')
+  zoom.setAttribute('aria-pressed', 'false')
+}
+figures.forEach((figure, index) => {
+  const link = figure.querySelector('.shot')
+  link.setAttribute('aria-haspopup', 'dialog')
+  link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    showImage(index)
+    viewer.showModal()
+    viewer.querySelector('.close').focus()
+  }
+})
+viewer.querySelector('.previous').onclick = () => showImage(current - 1)
+viewer.querySelector('.next').onclick = () => showImage(current + 1)
+viewer.querySelector('.close').onclick = () => viewer.close()
+viewer.onclose = () => {
+  selectShot(current)
+  figures[current].querySelector('a').focus({preventScroll:true})
+}
+viewer.onkeydown = event => {
+  if (canvas.classList.contains('zoomed')) return
+  if (event.key === 'ArrowLeft') showImage(current - 1)
+  if (event.key === 'ArrowRight') showImage(current + 1)
+}
+zoom.onclick = () => {
+  const expanded = canvas.classList.toggle('zoomed')
+  zoom.setAttribute('aria-pressed', expanded)
+  if (expanded) canvas.focus()
+}
+
+function revealTesting() {
+  if (location.hash === '#testing') document.querySelector('#testing').open = true
+}
+document.querySelector('.status a').onclick = () => { document.querySelector('#testing').open = true }
+window.addEventListener('hashchange', revealTesting)
+revealTesting()
 
 for (const code of document.querySelectorAll('pre code')) {
   const copy = document.createElement('button')

@@ -5,13 +5,13 @@
 AcornKeep is a private, self-hosted notebook for commands, scripts, scheduled jobs and configuration files. Save what worked, why you needed it and how to set it up again.
 
 > [!IMPORTANT]
-> **In development.** No public release yet. Use fictional data when testing. The current build has no automatic backups, restore or checks for passwords in saved text.
+> **In development.** Linux x64 and ARM64 test builds are available. There is no official release yet. Read the [network precautions](https://acornkeep.justasquirrelinaround.com/#testing) before starting and use fictional data. The current build has no automatic backups, restore or checks for passwords in saved text.
 
-[Project website](https://acornkeep.justasquirrelinaround.com/) · [FAQ](https://acornkeep.justasquirrelinaround.com/#faq) · [Source and testing instructions](https://github.com/JustASquirrelinAround/AcornKeep-Dev#readme) · [Releases](https://github.com/JustASquirrelinAround/AcornKeep/releases)
+[Project website](https://acornkeep.justasquirrelinaround.com/) · [Screenshots](https://acornkeep.justasquirrelinaround.com/#screenshots) · [FAQ](https://acornkeep.justasquirrelinaround.com/#faq) · [Source and testing instructions](https://github.com/JustASquirrelinAround/AcornKeep-Dev#readme) · [Releases](https://github.com/JustASquirrelinAround/AcornKeep/releases)
 
 ## How it works
 
-1. **Save what worked.** Start with a title and a command. Add files, original paths and steps to set up, check or undo the change whenever you need them.
+1. **Save what worked.** Describe what the command does, paste it in and give it a name. Add files, original paths and steps to set up, check or undo the change whenever you need them.
 2. **Find it months later.** Search for a folder, part of a command or a line inside a file, even if you forgot the entry’s title.
 3. **Set it up again.** Download the original files, copy the commands and follow your notes on the new machine.
 
@@ -54,12 +54,16 @@ This repository hosts the public website and future releases. The application is
 
 Cloudflare serves static files from the root of the `main` branch. No build step is needed. Keep the release status, roadmap and FAQ in [index.html](index.html) in sync with published builds.
 
+The light and dark screenshots in `screenshots/` use fictional data from AcornKeep-Dev build `5599aeb`. Update both versions together. The sharing image lives in `site/og.png`.
+
+After deployment, check the browser console for an injected Cloudflare Insights script. If Cloudflare still injects it despite `no-transform`, disable automatic Web Analytics injection for this hostname in Cloudflare. Keep the same-origin script policy.
+
 From the repository root, start a local server.
 
 ```sh
 python -m http.server 8031 --bind 127.0.0.1
 ```
 
-Open <http://127.0.0.1:8031/>. With the server running, run `python tests/site.py` in a second terminal to check both themes, navigation, the sample entry and clipboard. The tests require Python Playwright and Chromium.
+Open <http://127.0.0.1:8031/>. With the server running, run `python tests/site.py` in a second terminal to check theme preferences, navigation, the example tabs, clipboard, screenshot viewer and FAQ. Set the SITE_URL environment variable to test a different local address. The tests require Python Playwright and Chromium.
 
 </details>

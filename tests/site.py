@@ -1,4 +1,5 @@
 """Run with Python, Playwright and Chromium from the repository root."""
+import os
 import shutil
 from playwright.sync_api import sync_playwright
 
@@ -8,12 +9,14 @@ with sync_playwright() as playwright:
         for theme in ("light", "dark"):
             page = browser.new_page(viewport={"width": width, "height": 900}, color_scheme=theme)
             errors = []
-            page.set_default_timeout(2000)
+            page.set_default_timeout(6000)
             page.on("pageerror", lambda error: errors.append(error))
-            page.goto("http://127.0.0.1:8031/")
+            page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+            page.goto(os.getenv("SITE_URL", "http://127.0.0.1:8031/"))
             page.evaluate("document.fonts.ready")
             assert page.locator("html").get_attribute("data-theme") == theme
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+            page.locator("figure:visible img").evaluate("img => { img.loading='eager'; return img.decode() }")
             if width in (390, 1440):
                 page.screenshot(path=f"/tmp/acorn-{width}-{theme}.png", full_page=True)
             height = page.locator(".example").bounding_box()["height"]
@@ -23,11 +26,32 @@ with sync_playwright() as playwright:
                 assert page.locator(".example section:visible").count() == 1
                 assert page.locator(".example").bounding_box()["height"] == height
             assert index == 3
+            page.keyboard.press("ArrowRight")
+            assert page.locator('.choices [aria-selected=true]').inner_text() == "Files"
+            assert page.locator('.choices button:first-child').evaluate("b=>b===document.activeElement")
             page.context.grant_permissions(["clipboard-read", "clipboard-write"])
             page.click(".choices button:first-child")
             page.click("pre button:visible")
             page.wait_for_selector("button:text-is('Copied')")
             assert page.evaluate("navigator.clipboard.readText()") == page.locator("pre code").first.text_content()
+            page.click(".status a")
+            assert page.locator("#testing").evaluate("details=>details.open")
+            page.locator("#testing summary").click()
+            page.click('.actions a[href="#screenshots"]')
+            for index, tab in enumerate(page.locator(".view-list button").all()):
+                tab.click()
+                image = page.locator("figure:visible img")
+                image.evaluate("img=>img.decode()")
+                assert ("-dark.png" in image.get_attribute("src")) == (theme == "dark")
+                assert page.locator("figure").nth(index).is_visible()
+            page.click("figure:visible a")
+            page.keyboard.press("ArrowRight")
+            assert page.locator("dialog strong").inner_text() == "Entries"
+            page.click(".zoom")
+            assert page.locator(".canvas").evaluate("e=>e.scrollWidth > e.clientWidth")
+            page.keyboard.press("Escape")
+            page.wait_for_selector("dialog", state="hidden")
+            page.wait_for_selector("figure:first-child a:focus")
             if width <= 1056:
                 page.click(".menu")
                 page.keyboard.press("Escape")
@@ -36,10 +60,13 @@ with sync_playwright() as playwright:
             page.click('nav a[href="#faq"]')
             for faq in page.locator("#faq details").all():
                 faq.locator("summary").click()
-                assert faq.locator("p").bounding_box()["width"] == faq.bounding_box()["width"]
-            page.click(".theme")
+                for paragraph in faq.locator("p").all():
+                    assert paragraph.bounding_box()["width"] == faq.bounding_box()["width"]
+            page.select_option(".theme select", "dark" if theme == "light" else "light")
             page.reload()
             assert page.locator("html").get_attribute("data-theme") != theme
+            page.select_option(".theme select", "system")
+            assert page.locator("html").get_attribute("data-theme") == theme
             assert not errors, errors
             page.close()
             print(width, theme, "passed")
