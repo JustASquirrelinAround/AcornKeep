@@ -5,7 +5,7 @@
 AcornKeep is a private, self-hosted notebook for commands, scripts, scheduled jobs and configuration files. Save what worked, why you needed it and how to set it up again.
 
 > [!IMPORTANT]
-> **In development.** Linux x64 and ARM64 test builds are available. There is no official release yet. Read the [network precautions](https://acornkeep.justasquirrelinaround.com/#testing) before starting and use fictional data. The current build has no automatic backups, restore or checks for passwords in saved text.
+> **In development.** Milestone 2E is available for testing on Linux x64 and ARM64. There is no official release yet. Read the [network precautions](https://acornkeep.justasquirrelinaround.com/#testing) before starting and use fictional data. The current build has no automatic backups or restore.
 
 [Project website](https://acornkeep.justasquirrelinaround.com/) · [Screenshots](https://acornkeep.justasquirrelinaround.com/#screenshots) · [FAQ](https://acornkeep.justasquirrelinaround.com/#faq) · [Source and testing instructions](https://github.com/JustASquirrelinAround/AcornKeep-Dev#readme) · [Releases](https://github.com/JustASquirrelinAround/AcornKeep/releases)
 
@@ -19,6 +19,19 @@ AcornKeep is a private, self-hosted notebook for commands, scripts, scheduled jo
 1. **Save what worked.** Describe what the command does, paste it in and give it a name. Add files, original paths and steps to set up, check or undo the change whenever you need them.
 2. **Find it months later.** Search for a folder, part of a command or a line inside a file, even if you forgot the entry’s title.
 3. **Set it up again.** Download the original files, copy the commands and follow your notes on the new machine.
+
+### Browse by machine
+
+Pick a computer on the illustrated shelf or choose **All entries** to search across machines. Switch between two views in Entries or Archive.
+
+- **Command** opens by default on wider screens. Copy the full command from the list or jump to the setup steps.
+- **Notebook** opens by default on phones. Read the purpose, expand the steps and files you need, or tap **Add note**. Choose **Review notes** on your computer to catch up. Marking a note as reviewed clears its reminder and keeps the text.
+
+### Import from a scan
+
+Open **Scan** on a computer. Choose sources, inspect the generated script and run it on the Linux, macOS or Windows machine you want to document. The script reads the selected sources without running any scripts it finds.
+
+Save the report locally or confirm a one-time upload to your notebook. Choose a machine, review the files and select the entries to import. You can change titles and add a purpose before saving. See the [scan guide](https://github.com/JustASquirrelinAround/AcornKeep-Dev/blob/main/docs/SCAN.md) for requirements and limits.
 
 ### Nightly photo backup
 
@@ -70,13 +83,17 @@ Host the notebook on Linux and open it in a browser. You can document Windows, m
 
 AcornKeep treats saved commands and paths as text. It never runs your scripts, opens the paths you record or connects to the machines you describe.
 
+Keep passwords, tokens and private keys out of entries. Your browser flags possible secrets when you review a scan, view an entry or edit one. Select a warning to find the flagged line. Checks can miss secrets, and copies and downloads retain the original text.
+
 ## Roadmap
 
-The development build supports creating, editing, searching and archiving entries. You can copy commands and download saved files. The following features are planned.
-
-- **Linux scan.** Run a read-only scan on the machine you want to document. Review related jobs, services and scripts together and choose what to import.
-- **Reinstall guides.** Export a ZIP with the original files, their locations and instructions you can follow to rebuild a setup.
-- **Notebook backups.** Schedule daily backups to a folder you choose and restore the whole notebook from a backup.
+| Status | Milestone | What it covers |
+| --- | --- | --- |
+| Testing now | 1. Save and find | Save commands, files and setup steps. Search file contents, copy commands and download original files. |
+| Testing now | 2. Scan and import | Review cross-platform scans, select entries to import and check for possible secrets. Milestone 2E also includes the machine shelf, both reading views and phone notes. |
+| Planned | 3. Rebuild and back up | Export a reinstall guide with the original files, schedule automatic backups and restore the notebook. |
+| Planned | 4. Organize and track changes | Filter by system or tag, mark favorites, restore revisions and compare repeat scans while keeping your notes. |
+| Planned | 5. Prepare the release | Review accessibility and documentation, test upgrades and publish release builds with known limitations. |
 
 [Read the full development plan](https://github.com/JustASquirrelinAround/AcornKeep-Dev/blob/main/docs/PLAN.md)
 

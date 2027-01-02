@@ -40,14 +40,16 @@
 </head>
 <body id="overview">
   <svg class="symbols" aria-hidden="true">
+    <symbol id="job-gear" viewBox="0 0 48 48"><g><rect x="20" y="2" width="8" height="44" rx="2" fill="var(--art-1)" transform="rotate(0 24 24)"/><rect x="20" y="2" width="8" height="44" rx="2" fill="var(--art-1)" transform="rotate(45 24 24)"/><rect x="20" y="2" width="8" height="44" rx="2" fill="var(--art-1)" transform="rotate(90 24 24)"/><rect x="20" y="2" width="8" height="44" rx="2" fill="var(--art-1)" transform="rotate(135 24 24)"/></g><circle cx="24" cy="24" r="16" fill="var(--art-1)"/><circle cx="24" cy="24" r="7" fill="var(--art-3)"/></symbol>
+    <symbol id="job-look" viewBox="0 0 48 48"><circle cx="20" cy="20" r="17" fill="var(--art-1)"/><circle cx="20" cy="20" r="11" fill="var(--art-4)"/><path d="m31 28 14 13-4 4-14-13z" fill="var(--art-3)"/></symbol>
+    <symbol id="job-prompt" viewBox="0 0 48 48"><rect x="3" y="6" width="42" height="36" rx="5" fill="var(--art-1)"/><rect x="7" y="15" width="34" height="23" rx="2" fill="var(--art-4)"/><path fill="none" stroke="var(--art-3)" stroke-width="4" d="m12 20 7 6-7 6M22 32h10"/></symbol>
+    <symbol id="machine-desktop" viewBox="0 0 196 164"><rect x="0" y="0" width="196" height="126" rx="8" fill="var(--art-1)"/><rect x="9" y="9" width="178" height="92" rx="3" fill="var(--art-4)"/><rect x="29" y="19" width="138" height="72" rx="5" fill="var(--art-2)"/><rect x="29" y="19" width="138" height="14" rx="4" fill="var(--art-1)"/><circle cx="39" cy="26" r="3" fill="var(--art-4)"/><circle cx="50" cy="26" r="3" fill="var(--art-3)"/><path fill="none" stroke="var(--art-4)" stroke-width="7" d="M46 47l15 13-15 13M74 74h32"/><g transform="translate(98 114) scale(0.52)"><path fill="var(--art-3)" d="M-9 -2Q0 -5 9 -2C9 7 4 8 0 12C-4 8 -9 7 -9 -2"/><path fill="var(--art-4)" d="M-11 -1.500C-11 -8 -6 -10.500 -1.200 -10.800L.2 -14.500L3 -14L1.800 -10.700C7 -10.200 11 -7.500 11 -1.500Q0 -5.500 -11 -1.500"/></g><rect x="82" y="126" width="32" height="26" rx="0" fill="var(--art-5)"/><rect x="56" y="150" width="84" height="14" rx="5" fill="var(--art-2)"/></symbol>
     <symbol id="book" viewBox="0 0 24 24"><path d="M6 3h14v18H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3M3 18q0-3 3-3h14M8 3v12"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
     <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></symbol>
     <symbol id="system" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
     <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></symbol>
-    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
-    <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m6 0h5"/></symbol>
     <symbol id="document" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></symbol>
     <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
@@ -113,6 +115,7 @@
               <h3>Saved entry</h3>
               <div class="entry-heading">
                 <h2>Back up my photos</h2>
+                <svg class="machine-art" aria-hidden="true" viewBox="0 0 196 164"><use href="#machine-desktop"/></svg>
                 <button class="edit" hidden>Edit</button>
               </div>
               <h4>Run</h4>
@@ -136,15 +139,15 @@
     <section class="wrap block" id="how">
       <h2>How it works</h2>
       <div class="columns">
-        <div><svg aria-hidden="true"><use href="#terminal"/></svg><h3>Save what worked</h3><p>Finish the sentence with what you want to do and the command that works. Add the backup schedule and its file path when you’re ready.</p></div>
-        <div><svg aria-hidden="true"><use href="#search"/></svg><h3>Find it months later</h3><p>All you remember is the drive’s path. Search for <code translate="no">/mnt/backup</code> to find the entry, even if the path only appears inside a file.</p></div>
-        <div><svg aria-hidden="true"><use href="#book"/></svg><h3>Set it up again</h3><p>On the new server, download the saved schedule and put it back where it belongs. Follow your notes to check the next backup.</p></div>
+        <div><svg aria-hidden="true"><use href="#job-prompt"/></svg><h3>Save what worked</h3><p>Finish the sentence with your goal and the command that works. Attach the backup schedule, record its path and choose the machine it runs on.</p></div>
+        <div><svg aria-hidden="true"><use href="#job-look"/></svg><h3>Find it months later</h3><p>Pick Studio on the machine shelf or search for <code translate="no">/mnt/backup</code> to find the entry, even if the path only appears inside a file.</p></div>
+        <div><svg aria-hidden="true"><use href="#job-gear"/></svg><h3>Set it up again</h3><p>On the new server, download the saved schedule and put it back where it belongs. Follow your notes to check the next backup.</p></div>
       </div>
     </section>
     <section class="wrap block gallery" id="screenshots" aria-labelledby="gallery-title">
       <div class="views">
         <h2 id="gallery-title">Screenshots</h2>
-        <p>From the Linux development build, with sample entries.</p>
+        <p>Milestone 2E with sample entries.</p>
         <div class="view-list" role="group" aria-label="Screenshots"></div>
       </div>
       <div class="shots">
@@ -153,7 +156,7 @@
             <img src="screenshots/entries.png" width="1280" height="820" alt="The machine shelf with Studio selected and five commands, including the nightly photo backup." loading="lazy">
             <svg aria-hidden="true"><use href="#expand"/></svg>
           </a>
-          <figcaption><strong>Entries</strong> Choose a machine on the shelf, copy a command or jump to its setup steps.</figcaption>
+          <figcaption><strong>Entries</strong> In Command view, pick a machine on the shelf and copy a command straight from the list.</figcaption>
         </figure>
         <figure>
           <a class="shot" href="screenshots/new.png" aria-label="Enlarge new entry screenshot">
@@ -181,7 +184,7 @@
             <img src="screenshots/phone.png" width="390" height="844" alt="Notebook view on a phone with backup steps, a copyable command and an Add note button." loading="lazy">
             <svg aria-hidden="true"><use href="#expand"/></svg>
           </a>
-          <figcaption><strong>Mobile view</strong> Read the same instructions on your phone while you work on the server.</figcaption>
+          <figcaption><strong>Mobile view</strong> Follow the steps in Notebook view and add a note for review on your computer.</figcaption>
         </figure>
       </div>
       <dialog aria-label="Screenshot viewer">
@@ -212,25 +215,28 @@
     </section>
     <section class="wrap block" id="roadmap">
       <h2>Roadmap</h2>
+      <p>Milestone 2E is ready to try in the Linux test builds.</p>
       <ol class="timeline">
-        <li><span>Testing now</span><h3>Save and find</h3><p>Save entries, attach files, search their contents and copy commands.</p></li>
-        <li><span>Planned</span><h3>Scan and import</h3><p>Run a read-only scan on Linux. Review the jobs, services and scripts it finds and choose what to keep.</p></li>
-        <li><span>Planned</span><h3>Rebuild and back up</h3><p>Export a reinstall guide with the original files. Schedule separate daily backups to restore the whole notebook.</p></li>
-        <li><span>Planned</span><h3>Organize and track changes</h3><p>Group entries by system, add tags and favorites, and restore older revisions.</p></li>
-        <li><span>Planned</span><h3>Public release</h3><p>Test upgrades and compatibility, finish the guides and publish release builds.</p></li>
+        <li class="available"><span>Testing now</span><h3>Save and find</h3><p>Browse the illustrated machine shelf, search inside files and copy commands. Add notes on your phone and review them on your computer.</p></li>
+        <li class="available"><span>Testing now</span><h3>Scan and import</h3><p>Generate a scan script for Linux, macOS or Windows. Review the report and warnings about possible secrets, then choose what to import.</p></li>
+        <li><span>Planned</span><h3>Rebuild and back up</h3><p>Export a reinstall guide with the original files. Schedule automatic backups and restore the whole notebook.</p></li>
+        <li><span>Planned</span><h3>Organize and track changes</h3><p>Filter by system or tag, mark favorites and restore earlier revisions. Compare repeat scans without losing your notes.</p></li>
+        <li><span>Planned</span><h3>Public release</h3><p>Check accessibility, test upgrades and publish the first release with setup instructions and known limitations.</p></li>
       </ol>
       <a href="https://github.com/JustASquirrelinAround/AcornKeep-Dev/blob/main/docs/PLAN.md">Read the full development plan</a>
     </section>
     <section class="wrap block" id="faq">
       <h2>Frequently asked questions</h2>
       <details id="testing"><summary>Can I try AcornKeep yet?</summary>
-        <p>There’s no official release yet. Linux test builds are available for x64 and ARM64. Use fictional data while automatic backups, restore and password detection are still in development.</p>
+        <p>There’s no official release yet. Linux test builds are available for x64 and ARM64. Use fictional data while automatic backups and restore are still in development.</p>
         <p><strong>Before you start, restrict access to port 8787.</strong> The test build listens on all IPv4 interfaces by default. Plain HTTP is unencrypted. For access only from the host, set <code translate="no">ACORNKEEP_LISTEN=127.0.0.1:8787</code> when starting the binary.</p>
         <p><a href="https://github.com/JustASquirrelinAround/AcornKeep-Dev#readme">Read the development and testing instructions</a> or check <a href="https://github.com/JustASquirrelinAround/AcornKeep/releases">GitHub Releases</a> for future builds.</p>
       </details>
-      <details><summary>Does AcornKeep run my scripts?</summary><p>No. You decide when and where to run a saved command. The planned Linux scan will run locally and won’t execute the scripts it finds.</p></details>
-      <details><summary>Can I keep Windows and macOS notes?</summary><p>Yes. You can record paths and commands from any system. The notebook runs on a Linux host and opens in a browser. The planned scan is for Linux only.</p></details>
-      <details><summary>Can I store passwords in AcornKeep?</summary><p>Keep passwords, tokens and private keys out of your entries. Check scripts and configuration files for secrets before saving them.</p></details>
+      <details><summary>Does AcornKeep run my scripts?</summary><p>No. Saved commands and files stay in the notebook as text. You choose where and when to run a command yourself.</p></details>
+      <details><summary>How do I scan a computer?</summary><p>Open Scan on a computer and choose what to include. Inspect the generated script and run it yourself on Linux, macOS or Windows. It reads the selected sources without running the scripts it finds.</p><p>Save a local report or confirm a one-time upload to your notebook. Review the files, edit titles and choose which entries to save. <a href="https://github.com/JustASquirrelinAround/AcornKeep-Dev/blob/main/docs/SCAN.md">Read the scan guide</a>.</p></details>
+      <details><summary>What can I do on my phone?</summary><p>Phones open in Notebook view. Read setup steps, copy commands, edit entries or tap Add note. On your computer, choose Review notes to catch up across all machines. Marking a note as reviewed keeps its text.</p></details>
+      <details><summary>Can I keep Windows and macOS notes?</summary><p>Yes. Host AcornKeep on Linux and use a browser to document any system, including Windows and macOS.</p></details>
+      <details><summary>Can I store passwords in AcornKeep?</summary><p>Keep passwords, tokens and private keys out of your notebook. Your browser flags possible secrets during scan review and when you view or edit entries. Warnings can miss secrets. Copies and downloads keep the original text, so check it before sharing.</p></details>
     </section>
   </main>
   <footer><div class="wrap"><span>AcornKeep by <a href="https://justasquirrelinaround.com/">JustASquirrelinAround</a></span><a href="#overview">Back to top ↑</a></div></footer>

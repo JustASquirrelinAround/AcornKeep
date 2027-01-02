@@ -7,6 +7,7 @@
 :root {
   --bg:#fffaf6; --paper:white; --text:#28211e; --muted:#695b55;
   --border:#e6ddd7; --accent:#b43810; --tint:#ffe5d8;
+  --art-1:#46251c; --art-2:#7a3a26; --art-3:#c73f10; --art-4:#fff8f3; --art-5:#2c150f;
   --hero:#46251c; --peach:#ffa478;
   color:var(--text); background:var(--bg);
   font:450 100%/1.55 'Nunito Sans',system-ui,sans-serif;
@@ -15,6 +16,7 @@
 :root[data-theme=dark] {
   color-scheme:dark;
   --bg:#1b1918; --paper:#282321; --text:#f5ede8; --muted:#c5b6ad;
+  --art-1:#ffa478; --art-2:#d9744a; --art-3:#ff7947; --art-4:#2b1006; --art-5:#b85a35;
   --border:#554842; --accent:#ff9265; --tint:#49281c; --hero:#291913;
 }
 * { box-sizing:border-box }
@@ -66,7 +68,7 @@ h1 { font-size:clamp(2.6rem,4.65vw,4rem); line-height:1.04 }
 .block { padding-block:clamp(3rem,5vw,5rem); border-bottom:1px solid var(--border) }
 h2 { font-size:clamp(2rem,3vw,2.55rem); margin-bottom:2rem }
 .columns { display:grid; grid-template-columns:repeat(3,1fr); gap:4% }
-.columns svg { color:var(--accent); background:var(--tint); width:3rem; height:3rem; padding:.68rem; border-radius:.65rem; margin-bottom:.85rem }
+.columns svg { stroke:none; background:var(--tint); width:58px; height:58px; padding:12px; border-radius:50%; margin-bottom:.85rem }
 h3,dt,summary { font-size:1.22rem; font-weight:780 }
 h3 { margin-bottom:.65rem }
 dl { display:grid; grid-template-columns:1fr 2fr; gap:1.6rem; margin-bottom:2rem }
@@ -164,13 +166,13 @@ dialog::backdrop { background:#150c09de }
 .hosting dl { margin:0; grid-template-columns:auto 1fr; gap:0 }
 .hosting dt,.hosting dd { border-bottom:1px solid var(--border); padding:1rem 0; margin:0; font-size:1rem }
 .hosting dt { padding-right:2rem }
-.timeline { list-style:none; padding:0; margin:0 0 1.5rem }
+.timeline { list-style:none; padding:0; margin:1.5rem 0 }
 .timeline li { display:grid; align-items:baseline; grid-template-columns:17% 30% 1fr; padding:1.25rem 0; border-top:1px solid var(--border) }
 .timeline h3 { margin:0 1rem 0 0; line-height:1.3 }
 .timeline span { display:flex; align-items:center; gap:.6rem; font-weight:700; font-size:.95rem; color:var(--muted) }
 .timeline span::before { content:""; width:.62rem; height:.62rem; border-radius:50%; border:1.5px solid currentColor }
-.timeline li:first-child span { color:var(--accent); font-weight:850 }
-.timeline li:first-child span::before { background:currentColor }
+.timeline .available span { color:var(--accent); font-weight:850 }
+.timeline .available span::before { background:currentColor }
 @media(max-width:66rem) {
   .gallery,.hosting .block { grid-template-columns:minmax(0,1fr); gap:1.5rem }
   .view-list { display:flex; flex-wrap:wrap; gap:.4rem }
@@ -234,6 +236,9 @@ dialog::backdrop { background:#150c09de }
 .panels .solid:hover { background:var(--solid-hover); color:var(--ink) }
 .panels .reset { color:var(--accent); background:transparent; border-color:transparent; text-decoration:underline; text-underline-offset:3px }
 .entry-heading,.command,.go,.workstep { display:flex; align-items:center; gap:10px }
+.machine-art { width:64px; height:54px; stroke:none; margin-left:auto }
+.entry-heading h2 { min-width:0 }
+@media(max-width:480px) { .machine-art { display:none } }
 .entry-heading,.command { justify-content:space-between }
 .editor label { display:block; font-size:17px; font-weight:700 }
 .editor textarea {
@@ -260,7 +265,7 @@ dialog::backdrop { background:#150c09de }
 .saved { font-size:18px }
 .saved h2 { font-size:32px }
 .saved button { min-height:38px; font-size:14px }
-.command { min-width:0; flex:1; padding-right:10px; background:var(--command); border:1px solid var(--border); border-radius:8px }
+.command { min-width:0; flex:1; padding-right:10px; color:#fff8f3; background:var(--hero); border:1px solid var(--border); border-radius:8px }
 .command pre { margin:0; padding:12px 14px; min-width:0; white-space:pre-wrap; overflow-wrap:anywhere; font:18px/1.5 AtkinsonMono,monospace }
 .command .copy { padding:6px 10px; color:#35190f; background:var(--peach); border:none }
 .command .copy:hover { background:#ffc19e; color:#35190f }
