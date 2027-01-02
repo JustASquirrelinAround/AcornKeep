@@ -97,51 +97,17 @@
           <div class="panels">
             <section class="editor">
               <h3>New entry</h3>
-              <h2>New Entry</h2>
-              <ol class="flow">
-                <li aria-current="step">
-                  <span class="number" aria-hidden="true">1</span>
-                  <div>
-                    <div class="summary" hidden>
-                      <div><strong></strong><br><code translate="no"></code></div>
-                      <button class="link change" aria-label="Change sentence">Change</button>
-                    </div>
-                    <div class="fields">
-                      <div class="sentence">
-                        <label><span>To</span><textarea id="purpose" rows="1" maxlength="80" autocomplete="off" placeholder="such as check disk space" required>back up my photos</textarea></label>
-                        <label><span>run</span><textarea id="command" rows="1" maxlength="320" spellcheck="false" autocapitalize="off" autocomplete="off" translate="no" placeholder="such as df -h" required>rsync -a /home/alex/Photos/ /mnt/backup/photos/</textarea></label>
-                      </div>
-                      <button class="link note-mode" hidden>No command, just a note</button>
-                      <div class="go" hidden>
-                        <button class="advance solid">Next</button>
-                        <button class="save">Save</button>
-                        <button class="details" hidden>Add details</button>
-                        <button class="link reset">Cancel</button>
-                      </div>
-                    </div>
-                  </div>
-                </li>
-                <li>
-                  <span class="number" aria-hidden="true">2</span>
-                  <div>
-                    <div class="summary"><span>Name it</span><button class="link change" aria-label="Change name" hidden>Change</button></div>
-                    <div class="fields" hidden>
-                      <label>What should it be called?<input id="title" maxlength="80" autocomplete="off" required></label>
-                      <small>Suggested from the purpose. Change it if you like.</small>
-                    </div>
-                  </div>
-                </li>
-                <li>
-                  <span class="number" aria-hidden="true">3</span>
-                  <div>
-                    <div class="summary"><span>Add details (optional)</span></div>
-                    <div class="fields" hidden>
-                      <h4>Anything else?</h4>
-                      <label>How to check it works<textarea id="check" rows="2" maxlength="160" autocomplete="off">Compare both folders.</textarea></label>
-                    </div>
-                  </div>
-                </li>
-              </ol>
+              <div class="sentence">
+                <label><span>To</span><textarea id="purpose" rows="1" maxlength="80" autocomplete="off" required>back up my photos</textarea></label>
+                <label><span>run</span><textarea id="command" rows="1" maxlength="320" spellcheck="false" autocapitalize="off" autocomplete="off" translate="no" required>rsync -a /home/alex/Photos/ /mnt/backup/photos/</textarea></label>
+              </div>
+              <label class="verify">How to check it works <span>(optional)</span>
+                <textarea id="check" rows="1" maxlength="160" autocomplete="off">Compare the newest photo in both folders.</textarea>
+              </label>
+              <div class="go" hidden>
+                <button class="save solid">Save entry</button>
+                <button class="reset">Reset example</button>
+              </div>
             </section>
             <section class="saved">
               <h3>Saved entry</h3>
@@ -149,17 +115,18 @@
                 <h2>Back up my photos</h2>
                 <button class="edit" hidden>Edit</button>
               </div>
-              <p class="purpose" hidden>back up my photos</p>
-              <div class="command">
-                <pre translate="no"><code>rsync -a /home/alex/Photos/ /mnt/backup/photos/</code></pre>
-                <button class="copy" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+              <h4>Run</h4>
+              <div class="workstep">
+                <input type="checkbox" aria-label="Mark command as done" hidden>
+                <div class="command">
+                  <pre translate="no"><code>rsync -a /home/alex/Photos/ /mnt/backup/photos/</code></pre>
+                  <button class="copy" hidden><svg aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy</span></button>
+                </div>
               </div>
               <div class="check">
-                <h4>Check it works</h4>
-                <p>Compare both folders.</p>
+                <h4>Check</h4>
+                <label class="workstep"><input type="checkbox" hidden><span>Compare the newest photo in both folders.</span></label>
               </div>
-              <div class="end" hidden><button class="duplicate">Duplicate</button><button class="archive">Archive</button></div>
-              <div class="archived" hidden>Entry archived. <button class="restore">Restore</button></div>
             </section>
           </div>
           <p class="demo-note">Demo only. Commands never run or leave this page.</p>
@@ -183,10 +150,10 @@
       <div class="shots">
         <figure>
           <a class="shot" href="screenshots/entries.png" aria-label="Enlarge entries screenshot">
-            <img src="screenshots/entries.png" width="1280" height="820" alt="Entries with Linux, Windows and macOS commands and a nightly photo backup." loading="lazy">
+            <img src="screenshots/entries.png" width="1280" height="820" alt="Commands grouped by Mac mini, Office PC and Studio, with a link to two backup setup steps." loading="lazy">
             <svg aria-hidden="true"><use href="#expand"/></svg>
           </a>
-          <figcaption><strong>Entries</strong> Find a saved command and copy it straight from the list.</figcaption>
+          <figcaption><strong>Entries</strong> Browse by machine, copy a command or jump to its setup steps.</figcaption>
         </figure>
         <figure>
           <a class="shot" href="screenshots/new.png" aria-label="Enlarge new entry screenshot">
@@ -197,21 +164,21 @@
         </figure>
         <figure>
           <a class="shot" href="screenshots/search.png" aria-label="Enlarge search results screenshot">
-            <img src="screenshots/search.png" width="1280" height="820" alt="A matching path highlighted in the photo backup command." loading="lazy">
+            <img src="screenshots/search.png" width="1280" height="820" alt="A search for /mnt/backup highlights the matching path in the Studio backup command." loading="lazy">
             <svg aria-hidden="true"><use href="#expand"/></svg>
           </a>
           <figcaption><strong>Search results</strong> Search for /mnt/backup to find the nightly job.</figcaption>
         </figure>
         <figure>
           <a class="shot" href="screenshots/detail.png" aria-label="Enlarge entry details screenshot">
-            <img src="screenshots/detail.png" width="1280" height="1017" alt="The nightly photo backup with its original schedule and setup instructions." loading="lazy">
+            <img src="screenshots/detail.png" width="1280" height="985" alt="The nightly photo backup with its original schedule and setup instructions." loading="lazy">
             <svg aria-hidden="true"><use href="#expand"/></svg>
           </a>
           <figcaption><strong>Entry details</strong> Keep the schedule, setup steps, checks and undo instructions together.</figcaption>
         </figure>
         <figure>
           <a class="shot" href="screenshots/phone.png" aria-label="Enlarge mobile view screenshot">
-            <img src="screenshots/phone.png" width="390" height="1321" alt="The photo backup entry in a phone browser." loading="lazy">
+            <img src="screenshots/phone.png" width="390" height="1421" alt="The photo backup entry in a phone browser." loading="lazy">
             <svg aria-hidden="true"><use href="#expand"/></svg>
           </a>
           <figcaption><strong>Mobile view</strong> Read the same instructions on your phone while you work on the server.</figcaption>

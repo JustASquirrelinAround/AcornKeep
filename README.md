@@ -9,6 +9,11 @@ AcornKeep is a private, self-hosted notebook for commands, scripts, scheduled jo
 
 [Project website](https://acornkeep.justasquirrelinaround.com/) · [Screenshots](https://acornkeep.justasquirrelinaround.com/#screenshots) · [FAQ](https://acornkeep.justasquirrelinaround.com/#faq) · [Source and testing instructions](https://github.com/JustASquirrelinAround/AcornKeep-Dev#readme) · [Releases](https://github.com/JustASquirrelinAround/AcornKeep/releases)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/entries-dark.png">
+  <img src="screenshots/entries.png" alt="Entries grouped by machine, with Copy buttons and a link to the nightly backup setup steps.">
+</picture>
+
 ## How it works
 
 1. **Save what worked.** Describe what the command does, paste it in and give it a name. Add files, original paths and steps to set up, check or undo the change whenever you need them.
@@ -19,6 +24,14 @@ AcornKeep is a private, self-hosted notebook for commands, scripts, scheduled jo
 
 You’re replacing your home server. You remember the backup drive was mounted at `/mnt/backup`, but you’ve forgotten what started the nightly copy. Searching for that path brings up this entry.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/detail-dark.png">
+  <img src="screenshots/detail.png" alt="Nightly photo backup on Studio with the rsync command, setup checklist, verification, undo instructions and original cron file.">
+</picture>
+
+<details>
+<summary>Read the backup notes as text</summary>
+
 | Section | Saved notes |
 | --- | --- |
 | Purpose | Copy new photos at 2 am. Keep the backup even if I delete the original. |
@@ -27,7 +40,29 @@ You’re replacing your home server. You remember the backup drive was mounted a
 | Check | After 2 am, compare the newest photo in `/mnt/backup/photos/` with the original. |
 | Undo | Add `#` at the start of the schedule line to stop future copies. Existing backups stay on the drive. |
 
+</details>
+
 [Explore the example on the website](https://acornkeep.justasquirrelinaround.com/#entry)
+
+<details>
+<summary>More screenshots</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/new-dark.png">
+  <img src="screenshots/new.png" alt="Writing a command to check free space on the photo drive.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/search-dark.png">
+  <img src="screenshots/search.png" alt="Finding the nightly job by searching for /mnt/backup.">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="screenshots/phone-dark.png">
+  <img src="screenshots/phone.png" alt="Following the backup checklist on a phone.">
+</picture>
+
+</details>
 
 ## Privacy and access
 
@@ -54,7 +89,7 @@ This repository hosts the public website and future releases. The application is
 
 Cloudflare serves static files from the root of the `main` branch. No build step is needed. Keep the release status, roadmap and FAQ in [index.html](index.html) in sync with published builds.
 
-The light and dark screenshots in `screenshots/` use fictional data from AcornKeep-Dev build `5599aeb`. Update both versions together. The sharing image lives in `site/og.png`.
+The light and dark screenshots in `screenshots/` use fictional data from AcornKeep-Dev build `aed7f32`. Update both versions together. The sharing image lives in `site/og.png`.
 
 After deployment, check the browser console for an injected Cloudflare Insights script. If Cloudflare still injects it despite `no-transform`, disable automatic Web Analytics injection for this hostname in Cloudflare. Keep the same-origin script policy.
 
