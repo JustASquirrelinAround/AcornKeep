@@ -11,7 +11,7 @@ AcornKeep is a private, self-hosted notebook for commands, scripts, scheduled jo
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/entries-dark.png">
-  <img src="screenshots/entries.png" alt="Entries grouped by machine, with Copy buttons and a link to the nightly backup setup steps.">
+  <img src="screenshots/entries.png" alt="The machine shelf with Studio selected, five saved commands and a link to the backup setup steps.">
 </picture>
 
 ## How it works
@@ -59,7 +59,7 @@ You’re replacing your home server. You remember the backup drive was mounted a
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="screenshots/phone-dark.png">
-  <img src="screenshots/phone.png" alt="Following the backup checklist on a phone.">
+  <img src="screenshots/phone.png" alt="Notebook view on a phone with setup steps, a command and an Add note button.">
 </picture>
 
 </details>
@@ -89,7 +89,7 @@ This repository hosts the public website and future releases. The application is
 
 Cloudflare serves static files from the root of the `main` branch. No build step is needed. Keep the release status, roadmap and FAQ in [index.html](index.html) in sync with published builds.
 
-The light and dark screenshots in `screenshots/` use fictional data from AcornKeep-Dev build `aed7f32`. Update both versions together. The sharing image lives in `site/og.png`.
+The light and dark screenshots in `screenshots/` use fictional data from AcornKeep-Dev build `5609178`. Update both versions together. The sharing image lives in `site/og.png`.
 
 After deployment, check the browser console for an injected Cloudflare Insights script. If Cloudflare still injects it despite `no-transform`, disable automatic Web Analytics injection for this hostname in Cloudflare. Keep the same-origin script policy.
 
